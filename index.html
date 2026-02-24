@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta
+      name="description"
+      content="A simple IP address finder built with React"
+    />
+
+    <meta charset="UTF-8" />
+    <script>
+      // Theme management script
+      (function () {
+        try {
+          const theme = localStorage.getItem("theme");
+          if (
+            theme === "true" ||
+            (!theme &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches)
+          ) {
+            document.documentElement.classList.add("dark");
+          } else {
+            document.documentElement.classList.remove("dark");
+          }
+        } catch (e) {
+          console.error("Error applying theme:", e);
+        }
+      })();
+    </script>
+    <style>
+      body {
+        opacity: 0;
+        transition: opacity 0.3s ease-in-out;
+      }
+      body.ready {
+        opacity: 1;
+      }
+      html.dark body {
+        background-color: #1e293b;
+        color: #f1f5f9;
+      }
+
+      body.ready .initial-loader {
+        display: none;
+      }
+    </style>
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ip-address improved</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <div class="initial-loader"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
